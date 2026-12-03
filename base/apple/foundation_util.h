@@ -8,10 +8,10 @@
 #include "base/logging.h"
 #include "build/build_config.h"
 
+// macOS gets CoreText only through ApplicationServices, which Apple's TN2083
+// counts unsafe in a daemon, so the CG and CT casts below are iOS only.
 #if BUILDFLAG(IS_IOS)
 #include <CoreText/CoreText.h>
-#else
-#include <ApplicationServices/ApplicationServices.h>
 #endif
 
 #if defined(__OBJC__)
@@ -65,10 +65,12 @@ CF_CAST_DECL(CFString);
 CF_CAST_DECL(CFURL);
 CF_CAST_DECL(CFUUID);
 
+#if BUILDFLAG(IS_IOS)
 CF_CAST_DECL(CGColor);
 
 CF_CAST_DECL(CTFont);
 CF_CAST_DECL(CTRun);
+#endif  // BUILDFLAG(IS_IOS)
 
 #undef CF_CAST_DECL
 

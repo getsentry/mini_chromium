@@ -129,10 +129,7 @@ static_library("base") {
       "mac/scoped_ioobject.h",
       "mac/scoped_launch_data.h",
     ]
-    frameworks += [
-      "ApplicationServices.framework",
-      "IOKit.framework",
-    ]
+    frameworks += [ "IOKit.framework" ]
   } else if (mini_chromium_is_ios) {
     frameworks += [
       "CoreGraphics.framework",

@@ -16,10 +16,6 @@
 #import <UIKit/UIKit.h>
 #endif
 
-#if BUILDFLAG(IS_MAC)
-#import <AppKit/AppKit.h>
-#endif
-
 // These functions convert pointers of bridged CFTypes to NSTypes and
 // vice-versa. They come in two flavors: those that transfer ownership
 // (`OwnershipCast`) and those that just convert the pointer (`PtrCast`).
@@ -130,8 +126,6 @@ CF_TO_NS_CAST_IMPL(CFURL, NSURL)
 // AppKit / UIKit
 #if BUILDFLAG(IS_IOS)
 CF_TO_NS_CAST_IMPL(CTFont, UIFont)
-#else
-CF_TO_NS_CAST_IMPL(CTFont, NSFont)
 #endif  // BUILDFLAG(IS_IOS)
 
 #undef CF_TO_NS_CAST_IMPL
